@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#031020">
+  <title>BIMTunnel Help Center — Illustrated Guide &amp; Video Walkthrough</title>
+  <meta name="description" content="Complete illustrated step-by-step guide and Full HD video walkthrough for BIMTunnel MCP Suite v1.0.0 covering 1-click setup, every Ribbon button, Smart Auto-Port, Role Profiles, Undo HUD, and Save-as-Skill.">
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" sizes="192x192">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('lang');
+        var saved = localStorage.getItem('bimtunnel_lang');
+        var lang = (q === 'en' || q === 'ar') ? q : ((saved === 'en' || saved === 'ar') ? saved : 'en');
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./help.css">
+</head>
+<body>
+  <!-- Sticky Obsidian Glass Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="BIMTunnel Home">
+        <img src="./assets/logo-infinity.png" alt="BIMTunnel Infinity Logo" class="brand-logo" width="40" height="20">
+        <span class="brand-text">
+          <span class="brand-name">BIMTunnel</span>
+          <span class="brand-tag">v1.0.0</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Help Navigation">
+        <a href="./index.html" data-i18n="navHome">Home</a>
+        <a href="#ch-setup" class="is-current" data-i18n="navGuide">Illustrated Guide</a>
+        <a href="#ch-ribbon" data-i18n="navRibbon">Ribbon Buttons</a>
+        <a href="#ch-general" data-i18n="navSettings">Settings &amp; Ports</a>
+        <a href="#ch-scripts" data-i18n="navSkills">Scripts &amp; Skills</a>
+        <a href="#video-walkthrough" data-i18n="navVideo">YouTube Video</a>
+        <a href="#ch-faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang-select="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-select="ar" aria-pressed="false">عربي</button>
+        </div>
+
+        <a
+          href="https://github.com/BIMTunnel/bimtunnel.github.io/releases/download/v1.0.0/BIMTunnel-Setup-1.0.0-win-x64.exe"
+          download="BIMTunnel-Setup-1.0.0-win-x64.exe"
+          class="btn btn-primary btn-sm header-dl-btn"
+          id="header-download-link"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+          </svg>
+          <span data-i18n="navDownloadCta">Download</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Menu">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile Help Navigation">
+        <a href="./index.html" data-i18n="navHome">Home</a>
+        <a href="#ch-setup" data-i18n="navGuide">Illustrated Guide</a>
+        <a href="#ch-ribbon" data-i18n="navRibbon">Ribbon Buttons</a>
+        <a href="#ch-general" data-i18n="navSettings">Settings &amp; Ports</a>
+        <a href="#ch-scripts" data-i18n="navSkills">Scripts &amp; Skills</a>
+        <a href="#video-walkthrough" data-i18n="navVideo">YouTube Video</a>
+        <a href="#ch-faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Help Center Hero: 2 Flagship Entry Cards -->
+  <section class="help-hero">
+    <div class="container">
+      <div class="help-hero-head">
+        <div class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="heroEyebrow">BIMTunnel MCP Suite v1.0.0 · Official Documentation</span>
+        </div>
+        <h1 data-i18n="heroTitle">Learn Every Button &amp; Workflow in Minutes</h1>
+        <p data-i18n="heroSubtitle">Choose your preferred learning path: follow the illustrated step-by-step guide with real screenshots, or watch the matching visual walkthrough on YouTube.</p>
+      </div>
+
+      <div class="help-choices">
+        <article class="choice-card choice-card--guide">
+          <div>
+            <div class="choice-top">
+              <span class="choice-icon choice-icon--guide" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  <path d="M8 7h8M8 11h6"/>
+                </svg>
+              </span>
+              <span class="choice-pill" data-i18n="c1Pill">8 Illustrated Chapters</span>
+            </div>
+            <h2 data-i18n="c1Title">Complete Illustrated Step-by-Step Guide</h2>
+            <p data-i18n="c1Desc">Every installation toggle, every Ribbon button (Start, Stop, Scripts, Chat, Settings, Help, Info), Smart Auto-Port, Role Profiles, Undo HUD, and Save-as-Skill explained with real v1.0.0 captures.</p>
+          </div>
+          <div class="choice-actions">
+            <a href="#ch-setup" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, #061A33 0%, #0C2E56 100%); color: #FFFFFF;">
+              <span data-i18n="c1Btn">Start Reading Guide</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="choice-card choice-card--video">
+          <div>
+            <div class="choice-top">
+              <span class="choice-icon choice-icon--video" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                </svg>
+              </span>
+              <span class="choice-pill" data-i18n="c2Pill">HD 1080p · Matching Chapters</span>
+            </div>
+            <h2 data-i18n="c2Title">Video Walkthrough on YouTube</h2>
+            <p data-i18n="c2Desc">Watch the exact same step-by-step flow in motion — covering installation, every button, smart port reloading, and live AI workflows chapter by chapter.</p>
+          </div>
+          <div class="choice-actions">
+            <a href="#video-walkthrough" class="btn btn-primary btn-sm" id="hero-youtube-btn">
+              <span data-i18n="c2BtnSection">Go to Video Section</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Illustrated Documentation + Video Walkthrough -->
+  <main class="help-main">
+    <div class="container help-layout">
+      <!-- Sticky Sidebar TOC -->
+      <aside class="help-toc" aria-label="Guide Table of Contents">
+        <h2 class="help-toc-title" data-i18n="tocTitle">Guide Contents</h2>
+        <ul class="help-toc-list">
+          <li><a href="#ch-setup" class="is-current"><span class="toc-num">01</span><span data-i18n="toc1">1-Click Setup &amp; Clients</span></a></li>
+          <li><a href="#ch-ribbon"><span class="toc-num">02</span><span data-i18n="toc2">Every Ribbon Button</span></a></li>
+          <li><a href="#ch-general"><span class="toc-num">03</span><span data-i18n="toc3">General &amp; Smart Ports</span></a></li>
+          <li><a href="#ch-tools"><span class="toc-num">04</span><span data-i18n="toc4">Tools &amp; 8 Role Profiles</span></a></li>
+          <li><a href="#ch-activity"><span class="toc-num">05</span><span data-i18n="toc5">Activity Log &amp; Undo</span></a></li>
+          <li><a href="#ch-scripts"><span class="toc-num">06</span><span data-i18n="toc6">Scripts &amp; Save as Skill</span></a></li>
+          <li><a href="#ch-chat"><span class="toc-num">07</span><span data-i18n="toc7">Built-in Chat &amp; Cloud</span></a></li>
+          <li><a href="#video-walkthrough"><span class="toc-num">08</span><span data-i18n="toc8">Video Walkthrough</span></a></li>
+          <li><a href="#ch-faq"><span class="toc-num">09</span><span data-i18n="toc9">Quick FAQ</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="help-content">
+        <!-- CHAPTER 01: 1-CLICK SETUP -->
+        <section class="guide-chapter" id="ch-setup">
+          <div class="guide-chapter-head">
+            <div>
+              <span class="guide-step-pill" data-i18n="ch1Pill">CHAPTER 01 · INSTALLATION</span>
+              <h2 data-i18n="ch1Title">1-Click Installer &amp; Automatic AI Client Configuration</h2>
+              <p class="guide-chapter-lead" data-i18n="ch1Lead">BIMTunnel-Setup-1.0.0-win-x64.exe installs side-by-side without requiring you to close Revit, AutoCAD, or Navisworks (first-time Revit installs hot-load live).</p>
+            </div>
+          </div>
+
+          <div class="guide-split">
+            <figure class="guide-figure">
+              <div class="guide-figure-bar">
+                <span>BIMTunnel Setup · v1.0.0</span>
+                <button type="button" class="guide-zoom-btn" data-shot-idx="0"><span data-i18n="zoomBtn">Zoom</span></button>
+              </div>
+              <button type="button" class="guide-figure-trigger" data-shot-idx="0">
+                <img src="./assets/screenshots/installer.png" alt="BIMTunnel Setup Installer" width="964" height="821">
+              </button>
+            </figure>
+
+            <ol class="guide-steps">
+              <li>
+                <span class="guide-step-num">1</span>
+                <div>
+                  <strong data-i18n="ch1s1t">1. Select Your Engineering Hosts</strong>
+                  <p data-i18n="ch1s1d">Toggle any combination of Revit (2020–2027), AutoCAD (2020–2027), Navisworks (2020–2027), Civil 3D / Plant / Map (2020–2027), Structural Detailing (2014–2015), and Bentley SYNCHRO 4D Pro (6.5.2–6.5.10).</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">2</span>
+                <div>
+                  <strong data-i18n="ch1s2t">2. Automatic MCP Client Setup (8 Clients)</strong>
+                  <p data-i18n="ch1s2d">Checked clients (Antigravity, Codex, Claude Desktop, Claude Code, Cursor, Hermes, OpenCode, DeepSeek) are configured automatically to point to BIMTunnel.Gateway.exe --stdio.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">3</span>
+                <div>
+                  <strong data-i18n="ch1s3t">3. Preferred Base Port (Default 9090)</strong>
+                  <p data-i18n="ch1s3d">Keep 9090 or choose any port (e.g. 8080). Each open host automatically claims the next free port (9091, 9092...) and skips occupied ports with zero conflicts.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">4</span>
+                <div>
+                  <strong data-i18n="ch1s4t">4. Install or Clean Byte-for-Byte Uninstall</strong>
+                  <p data-i18n="ch1s4d">Click Install → to deploy cleanly. Anytime later, clicking Uninstall restores your original client configuration files byte-for-byte.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- CHAPTER 02: EVERY RIBBON BUTTON -->
+        <section class="guide-chapter" id="ch-ribbon">
+          <div class="guide-chapter-head">
+            <div>
+              <span class="guide-step-pill" data-i18n="ch2Pill">CHAPTER 02 · DESKTOP RIBBON</span>
+              <h2 data-i18n="ch2Title">Every Button on the BIMTunnel Ribbon Explained</h2>
+              <p class="guide-chapter-lead" data-i18n="ch2Lead">After installation, a clean BIMTunnel tab appears inside Revit, AutoCAD, Civil 3D, ASD, and Navisworks with identical, intuitive controls (SYNCHRO 4D Pro connects natively through Gateway with zero Bentley DLLs).</p>
+            </div>
+          </div>
+
+          <div class="ribbon-strip-preview" aria-label="BIMTunnel Ribbon Layout">
+            <span class="ribbon-strip-tag">BIMTunnel · MCP Tab</span>
+            <div class="ribbon-mock-btn"><span class="ribbon-mock-dot rb-start">▶</span><span>Start</span></div>
+            <div class="ribbon-mock-btn"><span class="ribbon-mock-dot rb-stop">■</span><span>Stop</span></div>
+            <div class="ribbon-mock-btn"><span class="ribbon-mock-dot rb-scripts">&lt;/&gt;</span><span>Scripts</span></div>
+            <div class="ribbon-mock-btn"><span class="ribbon-mock-dot rb-chat">✦</span><span>Chat</span></div>
+            <div class="ribbon-mock-btn"><span class="ribbon-mock-dot rb-settings">⚙</span><span>Settings</span></div>
+            <div class="ribbon-mock-btn"><span class="ribbon-mock-dot rb-help">?</span><span>Help</span></div>
+            <div class="ribbon-mock-btn"><span class="ribbon-mock-dot rb-info">i</span><span>Info</span></div>
+          </div>
+
+          <div class="ribbon-grid">
+            <article class="ribbon-card">
+              <div class="ribbon-card-top">
+                <strong data-i18n="rbStartTitle">Start — Connect Local Server</strong>
+                <span class="ribbon-card-badge">Start</span>
+              </div>
+              <p data-i18n="rbStartDesc">Starts the isolated loopback host server on 127.0.0.1 using the next available port and registers the open session with BIMTunnel Gateway automatically.</p>
+            </article>
+            <article class="ribbon-card">
+              <div class="ribbon-card-top">
+                <strong data-i18n="rbStopTitle">Stop — Pause Host Session</strong>
+                <span class="ribbon-card-badge">Stop</span>
+              </div>
+              <p data-i18n="rbStopDesc">Cleanly stops listening on this application window while keeping all other open Revit, CAD, or Navisworks sessions connected and unaffected.</p>
+            </article>
+            <article class="ribbon-card">
+              <div class="ribbon-card-top">
+                <strong data-i18n="rbScriptsTitle">Scripts — Python/C# &amp; Saved Skills</strong>
+                <span class="ribbon-card-badge">Scripts</span>
+              </div>
+              <p data-i18n="rbScriptsDesc">Opens the Scripts &amp; Skills Runner to execute verified .py or .cs scripts inside your open model and bake them into permanent 1-click buttons + live MCP tools.</p>
+            </article>
+            <article class="ribbon-card">
+              <div class="ribbon-card-top">
+                <strong data-i18n="rbChatTitle">Chat — Optional Built-in AI Assistant</strong>
+                <span class="ribbon-card-badge">Chat</span>
+              </div>
+              <p data-i18n="rbChatDesc">Opens the optional built-in bilingual (EN + Arabic RTL) AI chat window inside your host app for direct conversations without leaving Revit or AutoCAD.</p>
+            </article>
+            <article class="ribbon-card">
+              <div class="ribbon-card-top">
+                <strong data-i18n="rbSettingsTitle">Settings — Ports, Profiles &amp; Activity</strong>
+                <span class="ribbon-card-badge">Settings</span>
+              </div>
+              <p data-i18n="rbSettingsDesc">Opens the 3-tab Settings center (General, Tools &amp; Profiles, Activity &amp; Undo) to reload ports live, switch discipline profiles, toggle Autopilot, or check for updates.</p>
+            </article>
+            <article class="ribbon-card">
+              <div class="ribbon-card-top">
+                <strong data-i18n="rbHelpTitle">Help — Illustrated Guide &amp; Video</strong>
+                <span class="ribbon-card-badge">Help</span>
+              </div>
+              <p data-i18n="rbHelpDesc">Opens this official BIMTunnel Help Center directly in your browser so you can inspect any button, workflow, or the YouTube walkthrough anytime.</p>
+            </article>
+            <article class="ribbon-card">
+              <div class="ribbon-card-top">
+                <strong data-i18n="rbInfoTitle">Info — Version, Author &amp; Update Status</strong>
+                <span class="ribbon-card-badge">Info</span>
+              </div>
+              <p data-i18n="rbInfoDesc">Displays your installed BIMTunnel version, supported hosts, pending update status, and direct contact links to the creator.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- CHAPTER 03: GENERAL SETTINGS & SMART PORTS -->
+        <section class="guide-chapter" id="ch-general">
+          <div class="guide-chapter-head">
+            <div>
+              <span class="guide-step-pill" data-i18n="ch3Pill">CHAPTER 03 · GENERAL SETTINGS</span>
+              <h2 data-i18n="ch3Title">General Settings &amp; Smart Auto-Port — Every Control Explained</h2>
+              <p class="guide-chapter-lead" data-i18n="ch3Lead">Every single button, port field, and toggle inside Settings → General explained clearly so you know exactly what each option does — all applied live without restarting Revit, AutoCAD, or Navisworks.</p>
+            </div>
+          </div>
+
+          <div class="guide-split">
+            <figure class="guide-figure">
+              <div class="guide-figure-bar">
+                <span>Settings · General &amp; Smart Ports</span>
+                <button type="button" class="guide-zoom-btn" data-shot-idx="1"><span data-i18n="zoomBtn">Zoom</span></button>
+              </div>
+              <button type="button" class="guide-figure-trigger" data-shot-idx="1">
+                <img src="./assets/screenshots/revit-general.png" alt="BIMTunnel General Settings" width="940" height="790" loading="lazy">
+              </button>
+            </figure>
+
+            <ol class="guide-steps">
+              <li>
+                <span class="guide-step-num">1</span>
+                <div>
+                  <strong data-i18n="ch3s1t">Status Bar, Start/Stop &amp; ↻ Reload Button</strong>
+                  <p data-i18n="ch3s1d">Shows whether this window is live (green dot + active Port number) or Offline. Use Start/Stop to toggle this session, or click ↻ Reload after changing a port/setting to reconnect the host &amp; HTTP gateway live without closing your app.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">2</span>
+                <div>
+                  <strong data-i18n="ch3s2t">Copy MCP URL &amp; Open 3D Viewer</strong>
+                  <p data-i18n="ch3s2d">Copy MCP URL copies http://127.0.0.1:9090/mcp (Streamable HTTP) in 1 click for custom MCP clients. Open 3D Viewer launches the local authenticated browser 3D preview (/viewer) showing published elements.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">3</span>
+                <div>
+                  <strong data-i18n="ch3s3t">Gateway Base Port (9090) vs Application Port (0 — Smart Auto-Port)</strong>
+                  <p data-i18n="ch3s3d">Gateway Base Port is the shared entry port AI clients talk to. Leaving Application Port at 0 enables Smart Auto-Port: each Revit/CAD/Navisworks window automatically claims the next free port (9091, 9092... up to 100 ports) and automatically rebinds whenever you close a project and open a new one.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">4</span>
+                <div>
+                  <strong data-i18n="ch3s4t">Save Settings Button</strong>
+                  <p data-i18n="ch3s4d">Saves your port and toggle choices immediately. If you changed a port number, click ↻ Reload right after saving so it takes effect live with zero restart.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <h3 class="guide-subhead">
+            <span class="guide-subhead-badge" data-i18n="ch3SubBadge">TOGGLES &amp; UPDATES</span>
+            <span data-i18n="ch3SubToggles">Every Checkbox &amp; Row in General Settings</span>
+          </h3>
+
+          <div class="detail-cards-grid">
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="gRow1t">Automatic startup</strong>
+                <span class="detail-ui-tag">Start with Revit</span>
+              </div>
+              <p data-i18n="gRow1d">Connects the local loopback server quietly the moment you launch Revit, AutoCAD, or Navisworks — so your AI client finds your model immediately without clicking Start manually.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="gRow2t">Live activity HUD</strong>
+                <span class="detail-ui-tag">Show live HUD toast</span>
+              </div>
+              <p data-i18n="gRow2d">Shows a sleek non-blocking floating notification in the corner whenever an AI agent runs a tool, with instant 1-click Highlight (select elements in 3D) and Undo right on the toast.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="gRow3t">Large-dataset file channel</strong>
+                <span class="detail-ui-tag">Enable (&gt; 64 KB)</span>
+              </div>
+              <p data-i18n="gRow3d">When a query returns huge data (thousands of elements or large QTO/BOQ schedules), instead of overflowing the AI context window, BIMTunnel writes it to a local temp file so the AI reads it cleanly in chunks.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="gRow4t">UI Automation &amp; Autopilot</strong>
+                <span class="detail-ui-tag">Enable Unattended Autopilot</span>
+              </div>
+              <p data-i18n="gRow4d">Active ONLY during AI tasks (never touches your manual modeling). Automatically resolves safe Revit warnings (Unjoin / Remove Constraints), hard-blocks destructive Delete Elements, suppresses AutoCAD dialogs (CadSysVarGuard), and automates SYNCHRO panes.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="gRow5t">Unattended keep-awake</strong>
+                <span class="detail-ui-tag">Keep PC awake during tasks</span>
+              </div>
+              <p data-i18n="gRow5d">Temporarily prevents Windows sleep or screen lock while long automated AI jobs (clash resolution, rebar detailing, bulk schedules) are running so nothing stalls overnight.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="gRow6t">Software updates</strong>
+                <span class="detail-ui-tag">Check for Updates</span>
+              </div>
+              <p data-i18n="gRow6d">Checks bimtunnel.github.io/latest.json for newer releases, downloads the official installer, verifies its SHA-256 fingerprint before running, and updates cleanly side-by-side.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- CHAPTER 04: TOOLS & PROFILES -->
+        <section class="guide-chapter" id="ch-tools">
+          <div class="guide-chapter-head">
+            <div>
+              <span class="guide-step-pill" data-i18n="ch4Pill">CHAPTER 04 · TOOLS &amp; PROFILES</span>
+              <h2 data-i18n="ch4Title">Tools, Role Profiles &amp; Security Permissions — Complete Guide</h2>
+              <p class="guide-chapter-lead" data-i18n="ch4Lead">Understand why role profiles make AI dramatically faster, what every opt-in permission checkbox controls, and how to enable or disable individual tool categories.</p>
+            </div>
+          </div>
+
+          <div class="guide-callout">
+            <strong data-i18n="ch4WhyTitle">Why do Role Profiles exist?</strong>
+            <p data-i18n="ch4WhyDesc">BIMTunnel ships 636 tools for Revit alone (1,043 across all 6 apps). Sending all 636 schemas at once consumes prompt tokens and can slow down smaller or local models (Ollama/Qwen). Picking a discipline profile keeps your AI fast and focused — and the AI can still discover any hidden tool on demand via bimtunnel_search_tools!</p>
+          </div>
+
+          <div class="guide-split">
+            <figure class="guide-figure">
+              <div class="guide-figure-bar">
+                <span>Settings · Tools &amp; Profiles (636 / 636)</span>
+                <button type="button" class="guide-zoom-btn" data-shot-idx="2"><span data-i18n="zoomBtn">Zoom</span></button>
+              </div>
+              <button type="button" class="guide-figure-trigger" data-shot-idx="2">
+                <img src="./assets/screenshots/revit-tools-expanded.png" alt="BIMTunnel Tools and Profiles" width="940" height="790" loading="lazy">
+              </button>
+            </figure>
+
+            <ol class="guide-steps">
+              <li>
+                <span class="guide-step-num">1</span>
+                <div>
+                  <strong data-i18n="ch4s1t">Pick an Active Profile in 1 Click</strong>
+                  <p data-i18n="ch4s1d">Click Full Catalog, Compact LLM, Architecture, Structural, MEP, CAD &amp; Civil, or QA &amp; Codes to filter the active toolset instantly without losing search access to the rest of the catalog.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">2</span>
+                <div>
+                  <strong data-i18n="ch4s2t">Search &amp; Bulk Buttons (All / None / Expand / Collapse)</strong>
+                  <p data-i18n="ch4s2d">Type any keyword in "Search tools..." (e.g. rebar, clash, boq, ifc). Use All/None to toggle all visible items, Expand/Collapse to inspect categories, and watch the live counter (e.g. 636 / 636 selected).</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">3</span>
+                <div>
+                  <strong data-i18n="ch4s3t">Toggle Entire Categories or Single Tools</strong>
+                  <p data-i18n="ch4s3d">Check or uncheck a category header (such as Activity 3/3 or Annotations 7/7) or expand it to toggle individual tools, then click Save settings to apply.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <h3 class="guide-subhead">
+            <span class="guide-subhead-badge" data-i18n="ch4SubBadge">OPT-IN SAFETY</span>
+            <span data-i18n="ch4SubPerms">What the 5 Script Permission Checkboxes Do (All OFF by Default)</span>
+          </h3>
+
+          <div class="detail-cards-grid">
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="pPerm1t">Dynamo</strong>
+                <span class="detail-ui-tag">Opt-In · 11 Tools</span>
+              </div>
+              <p data-i18n="pPerm1d">Allows AI clients to inspect open Dynamo graphs, add nodes, Code Blocks &amp; Python nodes, wire connections, and run live Dynamo graphs inside Revit.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="pPerm2t">Python</strong>
+                <span class="detail-ui-tag">Opt-In · .py</span>
+              </div>
+              <p data-i18n="pPerm2d">Allows external AI agents to execute dynamic Python (.py) scripts and bake/run Python Skills against your live model over MCP.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="pPerm3t">C# execution</strong>
+                <span class="detail-ui-tag">Opt-In · Roslyn .cs</span>
+              </div>
+              <p data-i18n="pPerm3d">Allows external AI agents to compile &amp; run C# (.cs) Roslyn snippets directly inside your live host session for custom API automation.</p>
+            </article>
+
+            <article class="detail-card detail-card--warn">
+              <div class="detail-card-head">
+                <strong data-i18n="pPerm4t">Auto-approve destructive</strong>
+                <span class="detail-ui-tag">Keep OFF normally</span>
+              </div>
+              <p data-i18n="pPerm4d">Advanced high-trust mode: skips extra confirmation prompts before destructive batch tools (like bulk delete or deep purge). Leave OFF for normal everyday modeling.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="pPerm5t">UI Autopilot</strong>
+                <span class="detail-ui-tag">Safe Warning Guard</span>
+              </div>
+              <p data-i18n="pPerm5d">Quick mirror of the General Autopilot switch: lets BIMTunnel safely resolve non-destructive Revit warnings and handle allowed modal dialogs during unattended AI runs.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="pProfTitle">Which Role Profile Should I Pick?</strong>
+                <span class="detail-ui-tag">8 Profiles</span>
+              </div>
+              <p data-i18n="pProfDesc">Use Full Catalog with Antigravity/Claude/Codex; Compact LLM with Ollama/Qwen/small models; Architecture, Structural, MEP, CAD &amp; Civil, or QA &amp; Codes when focusing on a specific engineering discipline.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- CHAPTER 05: ACTIVITY & UNDO -->
+        <section class="guide-chapter" id="ch-activity">
+          <div class="guide-chapter-head">
+            <div>
+              <span class="guide-step-pill" data-i18n="ch5Pill">CHAPTER 05 · ACTIVITY &amp; UNDO</span>
+              <h2 data-i18n="ch5Title">Live Activity Log, 3D Highlight &amp; Cumulative Rollback</h2>
+              <p class="guide-chapter-lead" data-i18n="ch5Lead">Full visibility and instant safety over every single change executed by an AI client.</p>
+            </div>
+          </div>
+
+          <div class="guide-split">
+            <figure class="guide-figure">
+              <div class="guide-figure-bar">
+                <span>Settings · Activity &amp; Undo Timeline</span>
+                <button type="button" class="guide-zoom-btn" data-shot-idx="3"><span data-i18n="zoomBtn">Zoom</span></button>
+              </div>
+              <button type="button" class="guide-figure-trigger" data-shot-idx="3">
+                <img src="./assets/screenshots/revit-activity.png" alt="BIMTunnel Activity and Undo" width="940" height="790" loading="lazy">
+              </button>
+            </figure>
+
+            <ol class="guide-steps">
+              <li>
+                <span class="guide-step-num">1</span>
+                <div>
+                  <strong data-i18n="ch5s1t">Chronological Execution Timeline</strong>
+                  <p data-i18n="ch5s1d">Every tool call appears with timestamp, status badge (OK / Read-Only), duration in milliseconds, and exact count of affected elements.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">2</span>
+                <div>
+                  <strong data-i18n="ch5s2t">1-Click 3D Highlight</strong>
+                  <p data-i18n="ch5s2d">Click Highlight on any step to immediately select and focus the modified elements right inside your live Revit or CAD viewport.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">3</span>
+                <div>
+                  <strong data-i18n="ch5s3t">Cumulative "Undo to here"</strong>
+                  <p data-i18n="ch5s3d">Need to revert an entire multi-step AI sequence? Click Undo to here to safely roll back every transaction back to that exact checkpoint.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- CHAPTER 06: SCRIPTS & SAVE AS SKILL -->
+        <section class="guide-chapter" id="ch-scripts">
+          <div class="guide-chapter-head">
+            <div>
+              <span class="guide-step-pill" data-i18n="ch6Pill">CHAPTER 06 · SCRIPTS &amp; SKILLS</span>
+              <h2 data-i18n="ch6Title">Python (.py), C# (.cs) Runner &amp; Save as Skill — Step-by-Step</h2>
+              <p class="guide-chapter-lead" data-i18n="ch6Lead">Run custom Python or native C# code directly inside your open BIM/CAD model — no Visual Studio build or app restart needed — then turn any working script into a permanent 1-click button and live MCP tool.</p>
+            </div>
+          </div>
+
+          <div class="lang-compare-grid">
+            <article class="lang-card">
+              <div class="lang-card-top">
+                <h3 data-i18n="pyCardTitle">Python (.py) Engine</h3>
+                <span class="lang-card-pill is-py">doc · app · result</span>
+              </div>
+              <p data-i18n="pyCardDesc">Ideal for quick automation and pyRevit / RevitPythonShell users. The active document (doc) and application (app) are injected automatically into scope — write your logic and assign result = ... to return structured output.</p>
+            </article>
+
+            <article class="lang-card">
+              <div class="lang-card-top">
+                <h3 data-i18n="csCardTitle">C# (.cs) Roslyn Engine</h3>
+                <span class="lang-card-pill">SHA-256 Cached Roslyn</span>
+              </div>
+              <p data-i18n="csCardDesc">Full native Revit/CAD API speed with strict type safety. Compiled in memory via SHA-256 disk-cached Roslyn inside a collectible AssemblyLoadContext (so memory never bloats), running TunnelScript.Run(app, doc) or clean top-level statements.</p>
+            </article>
+          </div>
+
+          <div class="dual-figures">
+            <figure class="guide-figure">
+              <div class="guide-figure-bar">
+                <span>Tab 1 · Run Script (Python &amp; C#)</span>
+                <button type="button" class="guide-zoom-btn" data-shot-idx="4"><span data-i18n="zoomBtn">Zoom</span></button>
+              </div>
+              <button type="button" class="guide-figure-trigger" data-shot-idx="4">
+                <img src="./assets/screenshots/scripts-runner.png" alt="BIMTunnel Scripts Runner" width="940" height="835" loading="lazy">
+              </button>
+            </figure>
+
+            <figure class="guide-figure">
+              <div class="guide-figure-bar">
+                <span>Tab 2 · Saved Skills Library (Auto-MCP)</span>
+                <button type="button" class="guide-zoom-btn" data-shot-idx="5"><span data-i18n="zoomBtn">Zoom</span></button>
+              </div>
+              <button type="button" class="guide-figure-trigger" data-shot-idx="5">
+                <img src="./assets/screenshots/scripts-saved-skills.png" alt="BIMTunnel Saved Skills" width="940" height="835" loading="lazy">
+              </button>
+            </figure>
+          </div>
+
+          <h3 class="guide-subhead">
+            <span class="guide-subhead-badge" data-i18n="ch6Tab1Badge">RUN SCRIPT</span>
+            <span data-i18n="ch6SubRun">Every Button in "Run Script"</span>
+          </h3>
+
+          <div class="detail-cards-grid">
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="scBtn1t">Language Mode &amp; Sample Template</strong>
+                <span class="detail-ui-tag">Python (.py) · C# (.cs) · Sample Template</span>
+              </div>
+              <p data-i18n="scBtn1d">Switch between Python and C#, or click Sample Template to insert a ready-to-run starter snippet showing the exact expected structure.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="scBtn2t">Copy AI Prompt (Zero-Guesswork Coding!)</strong>
+                <span class="detail-ui-tag">Copy AI Prompt</span>
+              </div>
+              <p data-i18n="scBtn2d">Copies a pre-engineered prompt you can paste directly into ChatGPT, Claude, Gemini, or Antigravity so the AI generates 100%-compatible BIMTunnel Python or C# code on the first try.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="scBtn3t">Browse, Load &amp; Run in Revit ▶</strong>
+                <span class="detail-ui-tag">Browse... · Load · Run in Revit ▶</span>
+              </div>
+              <p data-i18n="scBtn3d">Load any existing .py or .cs file from disk (or paste code directly) and click Run in Revit ▶ to execute safely inside your active model and view results or exact error lines in the Execution Output box.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="scBtn4t">Promote Verified Code to a Permanent Skill</strong>
+                <span class="detail-ui-tag">Save as Skill ★</span>
+              </div>
+              <p data-i18n="scBtn4d">Save as Skill ★ stays locked as a safety gate until your script runs with zero errors. Once verified, fill in Skill Name, Tags, and Skill Description (which AI clients read to know when to call it) and click Save as Skill ★.</p>
+            </article>
+          </div>
+
+          <h3 class="guide-subhead">
+            <span class="guide-subhead-badge" data-i18n="ch6Tab2Badge">SAVED SKILLS</span>
+            <span data-i18n="ch6SubSaved">Every Control in "Saved Skills" &amp; Pre-Seeded Playbooks</span>
+          </h3>
+
+          <div class="detail-cards-grid">
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="svBtn1t">Auto-Exposed as a Live MCP Tool</strong>
+                <span class="detail-ui-tag">revit_skill_&lt;name&gt;</span>
+              </div>
+              <p data-i18n="svBtn1d">Every saved skill (like Export Structural Rebar BBS or Tag Unnumbered Rooms) is automatically published as a live MCP tool to Antigravity, Claude, Codex, and Cursor — with run counters and zero manual registration.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="svBtn2t">Run ▶ &amp; Open in Runner</strong>
+                <span class="detail-ui-tag">Run ▶ · Open in Runner</span>
+              </div>
+              <p data-i18n="svBtn2d">Click Run ▶ anytime for instant 1-click execution on your active view/model, or click Open in Runner to inspect, customize, and re-save its source code.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="svBtn3t">Team Sharing (Folder / Export / Import / Delete)</strong>
+                <span class="detail-ui-tag">Folder · Export · Import Skill...</span>
+              </div>
+              <p data-i18n="svBtn3d">Open the skill's folder under %LOCALAPPDATA%\BIMTunnel\data\skills\, click Export to share a verified skill with your BIM team, or click Import Skill... to add a colleague's skill in 1 click.</p>
+            </article>
+
+            <article class="detail-card">
+              <div class="detail-card-head">
+                <strong data-i18n="svBtn4t">7 Pre-Seeded Dual-Tier Workflow Playbooks</strong>
+                <span class="detail-ui-tag">SKILL.md · Local-LLM</span>
+              </div>
+              <p data-i18n="svBtn4d">Out of the box, BIMTunnel also ships 7 dual-tier workflow playbooks (Frontier + Local-LLM for Ollama/Qwen) covering Revit BEP QA, 4D QTO, Navisworks Clash Triage, AutoCAD QA, Civil 3D Corridors, ASD Rebar/BBS, and SYNCHRO 4D/5D.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- CHAPTER 07: OPTIONAL AI CHAT & CLOUD -->
+        <section class="guide-chapter" id="ch-chat">
+          <div class="guide-chapter-head">
+            <div>
+              <span class="guide-step-pill" data-i18n="ch7Pill">CHAPTER 07 · OPTIONAL AI CHAT &amp; CLOUD</span>
+              <h2 data-i18n="ch7Title">Built-in AI Assistant, Cloud Connectors &amp; DPAPI Security</h2>
+              <p class="guide-chapter-lead" data-i18n="ch7Lead">Optional built-in chat for quick direct conversations inside your host app, plus encrypted cloud CDE credentials.</p>
+            </div>
+          </div>
+
+          <div class="dual-figures">
+            <figure class="guide-figure">
+              <div class="guide-figure-bar">
+                <span>Chat · Built-in AI Assistant (EN &amp; RTL)</span>
+                <button type="button" class="guide-zoom-btn" data-shot-idx="6"><span data-i18n="zoomBtn">Zoom</span></button>
+              </div>
+              <button type="button" class="guide-figure-trigger" data-shot-idx="6">
+                <img src="./assets/screenshots/ai-chat.png" alt="BIMTunnel Built-in AI Chat" width="1040" height="800" loading="lazy">
+              </button>
+            </figure>
+
+            <figure class="guide-figure">
+              <div class="guide-figure-bar">
+                <span>Chat · AI Keys, Cloud CDE &amp; DPAPI</span>
+                <button type="button" class="guide-zoom-btn" data-shot-idx="7"><span data-i18n="zoomBtn">Zoom</span></button>
+              </div>
+              <button type="button" class="guide-figure-trigger" data-shot-idx="7">
+                <img src="./assets/screenshots/ai-settings-custom.png" alt="BIMTunnel AI and Cloud Settings" width="1040" height="800" loading="lazy">
+              </button>
+            </figure>
+          </div>
+
+          <ol class="guide-steps">
+            <li>
+              <span class="guide-step-num">1</span>
+              <div>
+                <strong data-i18n="ch7s1t">Multi-Provider Chat (EN &amp; Arabic RTL)</strong>
+                <p data-i18n="ch7s1d">Chat directly with your model via OpenAI, Anthropic, Google Gemini, DeepSeek, local Ollama, or any OpenAI-compatible Custom Provider — with structured tables and instant Undo.</p>
+              </div>
+            </li>
+            <li>
+              <span class="guide-step-num">2</span>
+              <div>
+                <strong data-i18n="ch7s2t">Cloud CDE Connectors (ACC, Speckle, Power BI, iTwin)</strong>
+                <p data-i18n="ch7s2d">Configure Autodesk ACC, Speckle, Power BI Push Datasets, and Bentley iTwin tokens once in AI &amp; Cloud Settings — encrypted locally using Windows DPAPI.</p>
+              </div>
+            </li>
+            <li>
+              <span class="guide-step-num">3</span>
+              <div>
+                <strong data-i18n="ch7s3t">Enterprise Zero-Trust Guardrails</strong>
+                <p data-i18n="ch7s3d">Secret Mode masks confidential project/client names before cloud egress, Prompt Injection Scanner audits untrusted CAD/Revit text, and PathPolicy blocks sensitive OS directories.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- CHAPTER 08: YOUTUBE VIDEO WALKTHROUGH -->
+        <section class="guide-chapter video-chapter" id="video-walkthrough">
+          <div class="guide-chapter-head">
+            <div>
+              <span class="guide-step-pill" data-i18n="ch8Pill">VIDEO WALKTHROUGH · YOUTUBE</span>
+              <h2 data-i18n="ch8Title">Visual Walkthrough Video (Same Steps in Motion)</h2>
+              <p class="guide-chapter-lead" data-i18n="ch8Lead">Watch the complete Full HD 1080p walkthrough following the exact same 8 chapters as the illustrated guide above.</p>
+            </div>
+          </div>
+
+          <div class="video-stage-grid">
+            <div class="video-player-frame" id="video-player-frame"></div>
+
+            <aside class="video-chapters-box">
+              <h3 data-i18n="vidChaptersTitle">Video Chapters (Matching Guide)</h3>
+              <ol class="video-chapter-list">
+                <li><span class="vc-time">00:00</span><span data-i18n="vc1">Intro &amp; BIMTunnel Architecture</span></li>
+                <li><span class="vc-time">00:08</span><span data-i18n="vc2">1-Click Setup &amp; 8 AI Clients</span></li>
+                <li><span class="vc-time">00:24</span><span data-i18n="vc3">All 7 Ribbon Buttons Explained</span></li>
+                <li><span class="vc-time">00:40</span><span data-i18n="vc4">General Settings, Smart Auto-Port &amp; ↻ Reload</span></li>
+                <li><span class="vc-time">00:58</span><span data-i18n="vc5">Tools, 8 Role Profiles &amp; Opt-In Safety</span></li>
+                <li><span class="vc-time">01:12</span><span data-i18n="vc6">Activity Log, 3D Highlight &amp; Cumulative Undo</span></li>
+                <li><span class="vc-time">01:24</span><span data-i18n="vc7">Python/C# Scripts &amp; Save as Skill Engine</span></li>
+                <li><span class="vc-time">01:36</span><span data-i18n="vc8">Optional AI Chat, Cloud CDE &amp; Cross-App Power</span></li>
+              </ol>
+            </aside>
+          </div>
+        </section>
+
+        <!-- CHAPTER 09: QUICK FAQ -->
+        <section class="guide-chapter" id="ch-faq">
+          <div class="guide-chapter-head">
+            <div>
+              <span class="guide-step-pill" data-i18n="ch9Pill">CHAPTER 09 · TROUBLESHOOTING</span>
+              <h2 data-i18n="ch9Title">Quick Answers &amp; Troubleshooting</h2>
+              <p class="guide-chapter-lead" data-i18n="ch9Lead">Most setup or connection questions take under 30 seconds to resolve.</p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary data-i18n="q1">My AI client does not see BIMTunnel tools after installation — what should I do?</summary>
+              <p data-i18n="a1">Restart your external AI client (Antigravity, Claude Desktop, Cursor, Codex, etc.) once after running BIMTunnel Setup so it loads the new MCP server entry, and confirm at least one BIM/CAD host is running (or invoke bimtunnel_list_sessions).</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q2">What happens when I close a Revit or Navisworks project and open a new one, or open two versions at once?</summary>
+              <p data-i18n="a2">Nothing breaks! With Application Port set to 0 (default), BIMTunnel automatically skips busy ports, binds the first available loopback port, updates its 2-second heartbeat registry, and routes commands seamlessly through Gateway without editing any AI client config.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q3">Can I change the port while Revit or AutoCAD is running?</summary>
+              <p data-i18n="a3">Yes. Open BIMTunnel -&gt; Settings -&gt; General, enter your preferred Gateway Base Port or Application Port, save, and click ↻ Reload. The host server and HTTP gateway rebind live with zero restart.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q4">Why is there no BIMTunnel ribbon tab inside Bentley SYNCHRO 4D Pro?</summary>
+              <p data-i18n="a4">By design, BIMTunnel connects to SYNCHRO 4D Pro natively through BIMTunnel Gateway (UIA3/MFC + External Data + iTwin Cloud) without writing a single DLL into Bentley’s install directory — keeping Bentley completely clean while exposing all 30 SYNCHRO tools.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom footer-bottom--compact">
+      <p data-i18n="copyright">© 2026 Ali Amer (BIMTunnel). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Accessible Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-caption"></p>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous screenshot">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <img id="lightbox-img" src="" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next screenshot">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./help.js" defer></script>
+</body>
+</html>

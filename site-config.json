@@ -1,0 +1,33 @@
+{
+    "siteUrl":  "https://bimtunnel.github.io",
+    "githubOwner":  "BIMTunnel",
+    "githubRepo":  "bimtunnel.github.io",
+    "releaseTag":  "v1.0.0",
+    "autoFetchLatestRelease":  true,
+    "minDisplayDownloads":  50,
+    "fallbackRelease":  {
+                            "version":  "1.0.0",
+                            "publishedDate":  "2026-12-17",
+                            "fileName":  "BIMTunnel-Setup-1.0.0-win-x64.exe",
+                            "downloadUrl":  "https://github.com/BIMTunnel/bimtunnel.github.io/releases/download/v1.0.0/BIMTunnel-Setup-1.0.0-win-x64.exe",
+                            "releasesPageUrl":  "https://github.com/BIMTunnel/bimtunnel.github.io/releases",
+                            "sizeBytes":  127911471,
+                            "sha256":  "bfd47980c21293361e59fde8b2e2f1671defaec973ab42b86dd924732d361e91"
+                        },
+    "helpUrl":  "https://bimtunnel.github.io/help.html",
+    "helpVideo":  {
+                      "youtubeUrl":  "",
+                      "youtubeEmbedId":  "",
+                      "duration":  "01:48",
+                      "status":  "coming_soon"
+                  },
+    "author":  {
+                   "nameEn":  "Ali Amer",
+                   "nameAr":  "علي عامر",
+                   "roleEn":  "Structural BIM Engineer",
+                   "roleAr":  "مهندس بيم إنشائي",
+                   "linkedin":  "https://www.linkedin.com/in/aly-amer/",
+                   "email":  "alyamer24@gmail.com",
+                   "whatsapp":  "https://wa.me/201024461970"
+               }
+}
