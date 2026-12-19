@@ -1,0 +1,12 @@
+{
+    "schema":  "bimtunnel-update/1.0",
+    "version":  "1.0.0",
+    "publishedUtc":  "2026-12-17T08:55:43Z",
+    "channel":  "stable",
+    "downloadUrl":  "https://github.com/BIMTunnel/bimtunnel.github.io/releases/download/v1.0.0/BIMTunnel-Setup-1.0.0-win-x64.exe",
+    "sha256":  "8ab69152836196b038dfed79587cada5bd53391faeba702e469429b17b05eba6",
+    "sizeBytes":  127911983,
+    "releaseNotes":  "BIMTunnel MCP Suite v1.0.0 initial release.",
+    "minSupportedVersion":  "1.0.0",
+    "mandatory":  false
+}
